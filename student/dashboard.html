@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Hostel Management</title>
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background-color: var(--color-canvas); border-right: 1px solid var(--color-input-bg); padding: var(--spacing-lg); display: flex; flex-direction: column; gap: var(--spacing-md); }
+        .brand { font-size: 1.25rem; font-weight: 600; margin-bottom: var(--spacing-xl); display: flex; align-items: center; gap: var(--spacing-sm); }
+        .nav-link { display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-sm); color: var(--text-secondary); font-weight: 500; }
+        .nav-link:hover, .nav-link.active { background-color: var(--color-input-bg); color: var(--text-primary); }
+        .main-content { flex: 1; padding: var(--spacing-xl); background-color: var(--color-canvas); overflow-y: auto; position: relative; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl); }
+        .user-profile { display: flex; align-items: center; gap: var(--spacing-sm); font-weight: 500; cursor: pointer; padding: 4px 8px; border-radius: var(--radius-sm); transition: background-color var(--transition-fast); }
+        .user-profile:hover { background-color: var(--color-input-bg); }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 100;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background-color: var(--color-canvas);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lift);
+            width: 100%; max-width: 500px;
+            max-height: 90vh; overflow-y: auto;
+            border: 1px solid var(--color-border);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg); }
+        .close-btn { cursor: pointer; color: var(--text-secondary); }
+        .close-btn:hover { color: var(--text-primary); }
+
+        .profile-pic-preview {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--color-input-bg);
+            border: 1px solid var(--color-border);
+        }
+        .header-pic {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--color-input-bg);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand"><i data-lucide="building-2"></i> Student Portal</div>
+        <nav class="flex-col gap-sm" style="flex: 1;">
+            <a href="dashboard.html" class="nav-link active"><i data-lucide="layout-dashboard" width="20"></i> Dashboard</a>
+            <a href="outpass.html" class="nav-link"><i data-lucide="map-pin" width="20"></i> Leave Application</a>
+            <a href="maintenance.html" class="nav-link"><i data-lucide="wrench" width="20"></i> Maintenance</a>
+        </nav>
+        <button onclick="Store.logout()" class="btn btn-secondary" style="width: 100%; justify-content: flex-start;"><i data-lucide="log-out" width="18"></i> Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <h2>My Dashboard</h2>
+            <div class="user-profile" onclick="document.getElementById('editProfileModal').classList.add('active')">
+                <span id="studentName">Student User</span>
+                <div class="header-pic" id="headerPicContainer">
+                    <i data-lucide="user" width="20"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg);">
+            <!-- Personal Summary -->
+            <div class="card card-hover flex-col gap-sm">
+                <h3 style="margin-bottom: var(--spacing-xs);">Room Details</h3>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: var(--spacing-xs);">
+                    <span style="color: var(--text-secondary);">Assigned Room</span>
+                    <span id="profileRoom" style="font-weight: 500;">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-top: var(--spacing-xs);">
+                    <span style="color: var(--text-secondary);">Fee Status</span>
+                    <span id="profileFees" style="font-weight: 500;">-</span>
+                </div>
+            </div>
+
+            <!-- Recent Notices -->
+            <div class="card card-hover">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-md);">
+                    <h3>Recent Announcements</h3>
+                    <i data-lucide="bell" width="18" style="color: var(--text-secondary);"></i>
+                </div>
+                <div id="studentNoticeList" class="flex-col">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Edit Profile Modal -->
+<div id="editProfileModal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Edit Profile</h3>
+            <i data-lucide="x" class="close-btn" onclick="document.getElementById('editProfileModal').classList.remove('active')"></i>
+        </div>
+        <form id="editProfileForm" class="flex-col">
+            <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                <img id="epPhotoPreview" class="profile-pic-preview" src="data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23F1F3F5%22%2F%3E%3C%2Fsvg%3E">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="epPhoto">Profile Photo (JPEG/PNG)</label>
+                    <input type="file" id="epPhoto" class="form-control" accept="image/jpeg, image/png">
+                </div>
+            </div>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="epName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Father's Name</label>
+                    <input type="text" id="epFather" class="form-control">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" id="epPhone" class="form-control">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Address</label>
+                <input type="text" id="epAddress" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: var(--spacing-sm);">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/student.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

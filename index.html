@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management - Login</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-canvas);
+            background-image: url('assets/images/hostel_bg.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .login-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255, 255, 255, 0.7); /* high-key overlay to keep it bright */
+            backdrop-filter: blur(8px);
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-lift);
+        }
+        .login-header {
+            margin-bottom: var(--spacing-xl);
+        }
+        .login-logo {
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: var(--spacing-xs);
+        }
+        .auth-fields {
+            display: none;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+        .auth-fields.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-overlay"></div>
+    <div class="card login-card">
+        <div class="login-header">
+            <i data-lucide="building-2" class="login-logo" width="48" height="48"></i>
+            <h1 class="login-title">Hostel Portal</h1>
+            <p class="login-subtitle">Sign in to access your dashboard</p>
+        </div>
+
+        <form id="loginForm" class="flex-col">
+            <div class="form-group text-left" style="text-align: left;">
+                <label for="roleSelect" class="form-label">Select Role</label>
+                <select id="roleSelect" class="form-control" required>
+                    <option value="" disabled selected>Choose your role...</option>
+                    <option value="student">Resident (Student)</option>
+                    <option value="admin">Warden (Admin)</option>
+                </select>
+            </div>
+            
+            <div id="authFields" class="auth-fields text-left" style="text-align: left;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter username">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter password">
+                </div>
+            </div>
+
+            <p id="loginError" style="color: var(--color-danger); font-size: 0.85rem; margin-top: var(--spacing-sm); display: none;">Invalid username or password.</p>
+            
+            <button type="submit" class="btn btn-primary" style="margin-top: var(--spacing-md); width: 100%;">
+                <i data-lucide="log-in" width="18" height="18"></i>
+                Continue
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="assets/js/store.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+</script>
+</body>
+</html>

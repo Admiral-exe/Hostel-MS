@@ -1,0 +1,49 @@
+/* Design System Variables */
+:root {
+  /* Colors - Light, Airy, High-key */
+  --color-canvas: #FFFFFF;
+  --color-card-bg: #F8F9FA;
+  --color-input-bg: #F1F3F5;
+  --color-border: #E9ECEF;
+  
+  /* Typography Colors */
+  --text-primary: #212529;
+  --text-secondary: #6C757D;
+  --text-inverse: #FFFFFF;
+  
+  /* Accent/Brand - Muted & Abstract */
+  --color-accent: #6C757D; /* Using secondary gray as accent for extreme minimalism */
+  --color-accent-hover: #495057;
+
+  /* Status Colors - Soft */
+  --color-success: #88B04B;
+  --color-warning: #F5D061;
+  --color-danger: #D9534F;
+  --color-pending: #E0A96D;
+
+  /* Typography */
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-size-base: 16px;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 64px;
+  
+  /* Border Radius - Clean Geometric */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Shadows - Soft, diffused, light-gray */
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.03);
+  --shadow-lift: 0 8px 32px rgba(0, 0, 0, 0.05);
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+}
